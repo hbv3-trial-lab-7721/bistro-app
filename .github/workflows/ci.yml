@@ -11,3 +11,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: test ! -f broken.txt
+      - env:
+          CI_TOKEN: ${{ secrets.CI_TOKEN }}
+        run: echo "ci token available $([ -n "$CI_TOKEN" ] && echo yes || echo no)"
